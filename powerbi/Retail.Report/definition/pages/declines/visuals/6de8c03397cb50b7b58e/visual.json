@@ -1,0 +1,308 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "6de8c03397cb50b7b58e",
+  "position": {
+    "x": 24,
+    "y": 396,
+    "width": 1312,
+    "height": 370,
+    "z": 396024,
+    "tabOrder": 396024
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "Hafta"
+                }
+              },
+              "queryRef": "Düşüşler.Hafta",
+              "nativeQueryRef": "Hafta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "Önceki hafta"
+                }
+              },
+              "queryRef": "Düşüşler.Önceki hafta",
+              "nativeQueryRef": "Önceki hafta"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "Hafta türü"
+                }
+              },
+              "queryRef": "Düşüşler.Hafta türü",
+              "nativeQueryRef": "Hafta türü"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "Değişim USD"
+                }
+              },
+              "queryRef": "Düşüşler.Değişim USD",
+              "nativeQueryRef": "Değişim USD"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "Değişim yüzde"
+                }
+              },
+              "queryRef": "Düşüşler.Değişim yüzde",
+              "nativeQueryRef": "Değişim yüzde"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "Sıcaklık farkı"
+                }
+              },
+              "queryRef": "Düşüşler.Sıcaklık farkı",
+              "nativeQueryRef": "Sıcaklık farkı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "Yakıt farkı"
+                }
+              },
+              "queryRef": "Düşüşler.Yakıt farkı",
+              "nativeQueryRef": "Yakıt farkı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "TÜFE farkı"
+                }
+              },
+              "queryRef": "Düşüşler.TÜFE farkı",
+              "nativeQueryRef": "TÜFE farkı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "İşsizlik farkı"
+                }
+              },
+              "queryRef": "Düşüşler.İşsizlik farkı",
+              "nativeQueryRef": "İşsizlik farkı"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Düşüşler"
+                    }
+                  },
+                  "Property": "İndirim veri kapsamı"
+                }
+              },
+              "queryRef": "Düşüşler.İndirim veri kapsamı",
+              "nativeQueryRef": "İndirim veri kapsamı"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Düşüşler"
+                  }
+                },
+                "Property": "Değişim yüzde"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Önceki haftaya göre satış ve gösterge değişimleri'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12324B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

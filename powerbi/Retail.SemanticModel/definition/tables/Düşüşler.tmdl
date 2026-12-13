@@ -1,0 +1,75 @@
+table 'Düşüşler'
+
+	measure 'Haftalık değişim' = MIN('Düşüşler'[Değişim yüzde])
+		formatString: 0.00\%
+
+	column 'Hafta'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Hafta
+		formatString: yyyy-MM-dd
+
+	column 'Önceki hafta'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Önceki hafta
+
+	column 'Hafta türü'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Hafta türü
+
+	column 'Değişim USD'
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: Değişim USD
+		formatString: $#,0;($#,0);$0
+
+	column 'Değişim yüzde'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Değişim yüzde
+		formatString: 0.00\%
+
+	column 'Sıcaklık farkı'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Sıcaklık farkı
+		formatString: 0.00
+
+	column 'Yakıt farkı'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Yakıt farkı
+		formatString: 0.000
+
+	column 'TÜFE farkı'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: TÜFE farkı
+		formatString: 0.000
+
+	column 'İşsizlik farkı'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: İşsizlik farkı
+		formatString: 0.000
+
+	column 'İndirim veri kapsamı'
+		dataType: double
+		summarizeBy: none
+		sourceColumn: İndirim veri kapsamı
+		formatString: 0.0\%
+
+	partition 'Düşüşler' = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents(DataFolder & "\largest_declines.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Renamed = Table.RenameColumns(Headers, {{"week_date", "Hafta"}, {"change_sales", "Değişim USD"}, {"change_pct", "Değişim yüzde"}, {"temperature_change", "Sıcaklık farkı"}, {"fuel_change", "Yakıt farkı"}, {"cpi_change", "TÜFE farkı"}, {"unemployment_change", "İşsizlik farkı"}, {"markdown_coverage_pct", "İndirim veri kapsamı"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"Hafta", type date}, {"Değişim USD", Currency.Type}, {"Değişim yüzde", type number}, {"Sıcaklık farkı", type number}, {"Yakıt farkı", type number}, {"TÜFE farkı", type number}, {"İşsizlik farkı", type number}, {"İndirim veri kapsamı", type number}}, "en-US"),
+					Prior = Table.AddColumn(Typed, "Önceki hafta", each if [prior_holiday] = "1" then "Tatil" else "Normal", type text),
+					Current = Table.AddColumn(Prior, "Hafta türü", each if [is_holiday] = "1" then "Tatil" else "Normal", type text)
+				in
+					Current

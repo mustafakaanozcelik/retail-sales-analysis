@@ -1,0 +1,70 @@
+table 'Satış'
+
+	measure 'Toplam satış' = SUM('Satış'[Satış USD])
+		formatString: $#,0;($#,0);$0
+
+	measure 'Mağaza sayısı' = DISTINCTCOUNT('Satış'[Mağaza])
+		formatString: #,0
+
+	measure 'Hafta sayısı' = DISTINCTCOUNT('Satış'[Hafta])
+		formatString: #,0
+
+	measure 'Mağaza-hafta ortalaması' = DIVIDE([Toplam satış], COUNTROWS(SUMMARIZE('Satış', 'Satış'[Mağaza], 'Satış'[Hafta])))
+		formatString: $#,0;($#,0);$0
+
+	measure 'Departman payı' = DIVIDE([Toplam satış], CALCULATE([Toplam satış], ALLSELECTED('Satış'[Departman])))
+		formatString: 0.00%
+
+	column 'Hafta'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Hafta
+		formatString: yyyy-MM-dd
+
+	column 'Ay'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ay
+
+	column 'Yıl'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Yıl
+
+	column 'Mağaza'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Mağaza
+
+	column 'Mağaza tipi'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Mağaza tipi
+
+	column 'Departman'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Departman
+
+	column 'Hafta türü'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Hafta türü
+
+	column 'Satış USD'
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: Satış USD
+		formatString: $#,0;($#,0);$0
+
+	partition 'Satış' = m
+		mode: import
+		source =
+				let
+					Raw = Csv.Document(File.Contents(DataFolder & "\report_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+					Renamed = Table.RenameColumns(Headers, {{"Week", "Hafta"}, {"Month", "Ay"}, {"Store", "Mağaza"}, {"StoreType", "Mağaza tipi"}, {"Department", "Departman"}, {"Holiday", "Hafta türü"}, {"Sales", "Satış USD"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"Hafta", type date}, {"Ay", type text}, {"Mağaza", type text}, {"Mağaza tipi", type text}, {"Departman", type text}, {"Hafta türü", type text}, {"Satış USD", Currency.Type}}, "en-US"),
+					WithYear = Table.AddColumn(Typed, "Yıl", each Text.Start([Ay], 4), type text)
+				in
+					WithYear

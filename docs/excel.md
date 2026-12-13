@@ -1,0 +1,7 @@
+# Excel’de veri temizliği ve ilk kontrol
+
+1. Excel’de **Veri → Veri Al → Metinden/CSV’den** menüsüyle üç kaynak CSV’yi içeri al. Satış sorgusundaki `Date` alanını **Türü Değiştir → Yerel Ayarı Kullan** ile tarih olarak yükle. Kaynak gün/ay/yıl biçiminde olduğu için İngilizce (Birleşik Krallık) yerel ayarını seç. `05/02/2010` tarihi 5 Şubat 2010 olarak görünmeli. `Weekly_Sales` için ondalık ayırıcısı nokta olan yerel ayarı kullan.
+2. Satış sorgusunun bir kopyasında `Store`, `Dept` ve `Date` ile grupla ve satırları say. Sayısı 1’den büyük grupları filtrele. Doğru anahtarla sonuç boş olmalı. Özellik tablosunda aynı kontrolü `Store` ve `Date` ile yap.
+3. Özellik tablosundaki `MarkDown1`–`MarkDown5` alanlarında tam hücre eşleşmesiyle `NA` değerini `null` değerine dönüştür ve sonra sayıya çevir. Satışlardaki negatif değerleri filtreleyerek say. SQL kontrol hedefi **1.285 satır**. Satış toplamını hesaplarken bu kayıtları dahil et.
+4. Satış tablosundan bir PivotTable oluştur. Satırlara `Store`, değerlere **Toplam Weekly_Sales** alanını ekle ve büyükten küçüğe sırala. Üstte 20 numaralı, altta 33 numaralı mağaza ve genel toplamda **6.737.218.987,11 USD** görünmeli.
+5. Tatil karşılaştırması için Power Query’de satışları önce `Store`, `Date`, `IsHoliday` alanlarına göre grupla. Sonra PivotTable’da satırlara `IsHoliday`, değerlere gruplanmış satış tutarının **ortalamasını** koy. Bu adım her mağaza-haftaya eşit ağırlık verir.
